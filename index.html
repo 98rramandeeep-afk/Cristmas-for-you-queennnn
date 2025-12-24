@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas for Noni</title>
+    <style>
+        body { margin: 0; background: #000; color: white; text-align: center; font-family: Arial; overflow: hidden; }
+        .container { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; }
+        .tree { font-size: 80px; margin-bottom: 10px; }
+        .btn { background: #ff0000; color: white; padding: 15px 35px; border: none; border-radius: 50px; font-size: 20px; cursor: pointer; box-shadow: 0 0 20px #ff0000; }
+        .snow { position: absolute; top: -10px; color: white; animation: fall linear infinite; z-index: 1; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tree">🎄</div>
+        <h1>Merry Christmas, Noni! ❄️</h1>
+        <p>I have a special video surprise for you!</p>
+        <button class="btn" onclick="window.location.href='https://www.youtube.com/watch?v=f_S_v4p38o4'">Open Your Gift 🎁</button>
+    </div>
+
+    <script>
+        // Snowfall effect
+        setInterval(() => {
+            const flake = document.createElement('div');
+            flake.innerHTML = '❄';
+            flake.className = 'snow';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(flake);
+            setTimeout(() => flake.remove(), 5000);
+        }, 150);
+    </script>
+</body>
+</html>
